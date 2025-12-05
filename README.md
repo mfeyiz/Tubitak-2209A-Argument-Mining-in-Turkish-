@@ -1,6 +1,8 @@
 # AI-based Detection of Argument Structures and Relations in Turkish
 
-This repository contains the resources and models developed as part of the TÜBİTAK 2209-A research project titled: **"Yapay Zeka ile Türkçedeki Argüman Yapılarının ve Aralarındaki İlişkilerin Tespiti" (AI-based Detection of Argument Structures and Relations in Turkish).**
+This repository will contain the resources and models developed as part of the TÜBİTAK 2209-A research project titled: **"Yapay Zeka ile Türkçedeki Argüman Yapılarının ve Aralarındaki İlişkilerin Tespiti" (AI-based Detection of Argument Structures and Relations in Turkish).**
+
+Now it is only included the Project Proposal File for TÜBİTAK-2209A Research Program
 
 The main goal of this project is to address a significant gap in the Turkish Natural Language Processing (NLP) literature by creating a high-resolution, high-quality **"Gold Standard" dataset** for Argument Mining in Turkish.
 
