@@ -1,0 +1,29 @@
+{
+  "model_key": "modernbert",
+  "model_name": "artiwise-ai/modernbert-base-tr-uncased",
+  "task": "component_classification",
+  "trained_at": "2026-04-23T10:34:13.877892",
+  "hyperparams": {
+    "epochs": 5,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "max_length": 128
+  },
+  "test_results": {
+    "test_loss": 0.002572492463514209,
+    "test_f1_macro": 1.0,
+    "test_accuracy": 1.0,
+    "test_f1_claim": 1.0,
+    "test_f1_evidence": 1.0,
+    "test_f1_other": 1.0,
+    "test_runtime": 1.1348,
+    "test_samples_per_second": 284.633,
+    "test_steps_per_second": 9.693,
+    "epoch": 4.0
+  },
+  "label_map": {
+    "claim": 0,
+    "evidence": 1,
+    "other": 2
+  }
+}

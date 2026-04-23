@@ -1,0 +1,38 @@
+{
+  "classification_report": {
+    "claim": {
+      "precision": 0.9836065573770492,
+      "recall": 1.0,
+      "f1-score": 0.9917355371900827,
+      "support": 60.0
+    },
+    "evidence": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 240.0
+    },
+    "other": {
+      "precision": 1.0,
+      "recall": 0.9565217391304348,
+      "f1-score": 0.9777777777777777,
+      "support": 23.0
+    },
+    "accuracy": 0.9969040247678018,
+    "macro avg": {
+      "precision": 0.9945355191256832,
+      "recall": 0.9855072463768115,
+      "f1-score": 0.9898377716559534,
+      "support": 323.0
+    },
+    "weighted avg": {
+      "precision": 0.9969547784601329,
+      "recall": 0.9969040247678018,
+      "f1-score": 0.9968824183290832,
+      "support": 323.0
+    }
+  },
+  "macro_f1": 0.9898,
+  "micro_f1": 0.9969,
+  "accuracy": 0.9969
+}

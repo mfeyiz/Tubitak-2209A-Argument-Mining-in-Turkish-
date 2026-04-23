@@ -1,0 +1,29 @@
+{
+  "model_key": "roberta",
+  "model_name": "TURKCELL/roberta-base-turkish-uncased",
+  "task": "component_classification",
+  "trained_at": "2026-04-23T10:37:50.463580",
+  "hyperparams": {
+    "epochs": 5,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "max_length": 128
+  },
+  "test_results": {
+    "test_loss": 0.04547680541872978,
+    "test_f1_macro": 0.9898,
+    "test_accuracy": 0.9969,
+    "test_f1_claim": 0.9917,
+    "test_f1_evidence": 1.0,
+    "test_f1_other": 0.9778,
+    "test_runtime": 0.8253,
+    "test_samples_per_second": 391.388,
+    "test_steps_per_second": 13.329,
+    "epoch": 5.0
+  },
+  "label_map": {
+    "claim": 0,
+    "evidence": 1,
+    "other": 2
+  }
+}

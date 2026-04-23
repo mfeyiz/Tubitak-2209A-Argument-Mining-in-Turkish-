@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Model ağırlıkları (büyük dosyalar — HuggingFace Hub'dan indirilebilir)
+models/modernbert/component/pytorch_model.bin
+models/modernbert/relation/pytorch_model.bin
+models/roberta/component/pytorch_model.bin
+models/roberta/relation/pytorch_model.bin
+models/*/*/model.safetensors
+models/*/*/optimizer.pt
+models/**/checkpoint-*/
+
+# İşlenmiş veri (data_utils.py ile yeniden üretilir)
+data/processed/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Dışa aktarılan modeller (büyük)
+exports/
+
+# Sonuç arşivleri (isteğe bağlı)
+results/archive/

@@ -1,49 +1,168 @@
 # AI-based Detection of Argument Structures and Relations in Turkish
 
-This repository will contain the resources and models developed as part of the TÜBİTAK 2209-A research project titled: **"Yapay Zeka ile Türkçedeki Argüman Yapılarının ve Aralarındaki İlişkilerin Tespiti" (AI-based Detection of Argument Structures and Relations in Turkish).**
-
-Now it is only included the Project Proposal File for TÜBİTAK-2209A Research Program
-
-The main goal of this project is to address a significant gap in the Turkish Natural Language Processing (NLP) literature by creating a high-resolution, high-quality **"Gold Standard" dataset** for Argument Mining in Turkish.
+**TÜBİTAK 2209-A Araştırma Projesi** — Yapay Zeka ile Türkçedeki Argüman Yapılarının ve Aralarındaki İlişkilerin Tespiti
 
 ---
 
-##  Core Contributions
+## 🗂️ Proje Yapısı
 
-This project delivers the fundamental methodological and computational infrastructure for Turkish Argument Mining, focusing on:
-
-* **Gold Standard Dataset:** A manually annotated, open-licensed dataset consisting of 300-400 paragraphs from Turkish news, opinion columns, and technical reviews. This dataset is double-blind annotated and reconciled for high reliability (IAA).
-* **High-Resolution Analysis:** Annotation is performed at the **Elementary Discourse Unit (EDU)** level, allowing for a more sensitive capture of rhetorical and logical boundaries than traditional sentence-level analysis.
-* **Dialectical Relations:** The dataset and models explicitly model the directional relationships between argument components, including both **Support (Destekleme)** and **Attack (Çürütme)** relations.
-* **Annotation Guideline:** A comprehensive, open-access **Labeling Guideline (Etiketleme Kılavuzu)** tailored to the grammatical and discursive features of Turkish, aligned with RST (Rhetorical Structure Theory) and TDB (Turkish Discourse Bank) principles.
-* **Pipeline Model:** Development of a two-stage pipeline for automatic analysis:
-    1.  **Component Classification:** BERTurk-based model to classify EDUs as **Claim (İddia), Evidence (Kanıt), or Other (Diğer)**.
-    2.  **Relation Prediction:** **Cross-Encoder** BERTurk-based model for identifying **Support/Attack/Neutral (Destekleme/Çürütme/Tarafsız)** relations between components.
+```
+bitirmeson/
+├── data/
+│   ├── raw/          ← Veri dosyalarınız buraya (yeni JSON ekleyin)
+│   └── processed/    ← Otomatik oluşturulur (silmeyin)
+│
+├── notebooks/        ← Google Colab'da açın ve çalıştırın
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_train_modernbert.ipynb
+│   ├── 03_train_roberta.ipynb
+│   └── 04_compare_results.ipynb
+│
+├── src/              ← Python kaynak kodları
+│   ├── data_utils.py      (veri hazırlama)
+│   ├── train_component.py (bileşen eğitimi)
+│   ├── train_relation.py  (ilişki eğitimi)
+│   ├── evaluation.py      (değerlendirme)
+│   ├── predict.py         (tahmin)
+│   └── export_model.py    (dışa aktarma)
+│
+├── models/           ← Eğitilen modeller (otomatik oluşturulur)
+├── results/          ← Sonuçlar ve karşılaştırma raporları
+├── retrain.sh        ← Yeniden eğitim için tek komut
+└── requirements.txt  ← Python paket listesi
+```
 
 ---
 
-##  Expected Output
+## 🚀 Hızlı Başlangıç (Google Colab)
 
-The project outputs (Annotation Guideline, Gold Standard Dataset, trained model weights, and code) will be released under an **open license**.
-
-##  Technology Stack
-
-* [cite_start]**Model Training:** Python, PyTorch.
-* [cite_start]**Pre-trained Model:** BERTurk.
-* [cite_start]**Model Integration:** HuggingFace Transformers.
-* [cite_start]**Annotation Tool:** Label Studio and/or BRAT (for span + relation configuration).
-* [cite_start]**Compute:** Google Colab Pro Plus (for GPU access).
+1. Bu klasörü Google Drive'ınıza yükleyin
+2. `notebooks/01_data_exploration.ipynb` → Colab'da açın
+3. `PROJECT_DIR` satırını kendi Drive yolunuzla değiştirin
+4. Tüm hücreleri sırayla çalıştırın
+5. `02_train_modernbert.ipynb` ve `03_train_roberta.ipynb` ile eğitin
+6. `04_compare_results.ipynb` ile karşılaştırma yapın
 
 ---
 
-##  Project Goals (H1-H5)
+## 📥 Yeni Veri Nasıl Eklenir?
 
-The project aims to meet the following quantitative performance targets:
+### Adım 1 — JSON formatını koruyun
 
-| Goal | Description | Target Metric |
-| :--- | :--- | :--- |
-| **H1** | Stabilize Annotation Guideline | Boundary-$F1\ge0.75$ (for EDU segmentation) |
-| **H2** | Component Classification Performance | Macro-$F1\ge0.70$ (for Iddia/Kanıt classes) |
-| **H3** | Relation Classification Performance | Macro-$F1\ge0.65$ (for D/Ç/T classes) |
-| **H4** | Baseline Superiority | $\Delta F1\ge10$ points over proximity baselines |
-| **H5** | IAA Sustainability | $K\ge0.70$ (Component) and Edge-$F1\ge0.65$ (Relation) sustained during production |
+Yeni verileriniz şu formatta olmalı:
+
+```json
+[
+  {
+    "id": 101,
+    "data": {
+      "text": "Tam paragraf metni buraya gelecek.",
+      "claim": [
+        {"id": "c1", "text": "İddia cümlesi.", "label": "claim"}
+      ],
+      "Evidence": [
+        {"id": "e1", "text": "Destekleyen kanıt.", "label": "evidence"},
+        {"id": "e2", "text": "Çürüten kanıt.", "label": "evidence"}
+      ],
+      "support": [{"from": "e1", "to": "c1"}],
+      "attack":  [{"from": "e2", "to": "c1"}],
+      "topic": "konu başlığı",
+      "other": [],
+      "type": "opinion_forum",
+      "link": ""
+    }
+  }
+]
+```
+
+### Adım 2 — Dosyayı koyun
+
+Yeni `.json` dosyanızı `data/raw/` klasörüne kopyalayın.
+Birden fazla dosya olabilir — hepsi otomatik birleştirilir.
+
+### Adım 3 — Yeniden eğitin
+
+```bash
+bash retrain.sh
+```
+
+Bu kadar! Script her şeyi otomatik yapar.
+
+---
+
+## 🔬 Pipeline Mimarisi
+
+```
+Ham Metin
+    │
+    ▼
+[Aşama 1] Bileşen Sınıflandırma
+    Claim / Evidence / Other
+    │
+    ▼
+[Aşama 2] İlişki Tahmini (Cross-Encoder)
+    Support / Attack / None
+    │
+    ▼
+Yapılandırılmış Argüman Grafiği (JSON)
+```
+
+### İki Model — Karşılaştırmalı
+
+| Model | HuggingFace ID |
+|-------|---------------|
+| **ModernBERT-TR** | `artiwise-ai/modernbert-base-tr-uncased` |
+| **Türkçe RoBERTa** | `TURKCELL/roberta-base-turkish-uncased` |
+
+Her iki model aynı veriyle eğitilir, sonuçları `results/comparison_report.html`'de karşılaştırılır.
+
+---
+
+## 🎯 Performans Hedefleri
+
+| Hedef | Görev | Metrik |
+|-------|-------|--------|
+| **H2** | Bileşen Sınıflandırma | Macro-F1 ≥ 0.70 |
+| **H3** | İlişki Tahmini | Macro-F1 ≥ 0.65 |
+
+> **Not:** 100 örnekle bu hedeflerin altında kalmak normaldir.
+> Veri seti büyüdükçe performans artacaktır.
+
+---
+
+## 💻 Başka Projelerde Kullanım
+
+Modeli başka bir projeye (ör. Chrome eklentisi) taşımak için:
+
+```python
+from src.predict import ArgumentMiner
+
+miner = ArgumentMiner(model="modernbert")  # veya "roberta"
+result = miner.analyze("Analiz edilecek Türkçe metin...")
+
+print(result["claims"])    # İddiaları göster
+print(result["evidences"]) # Kanıtları göster
+print(result["relations"]) # İlişkileri göster (support/attack)
+```
+
+Modeli ZIP olarak dışa aktarmak için:
+```bash
+python src/export_model.py --model modernbert --format zip
+```
+
+---
+
+## 📦 Teknoloji Yığını
+
+- **Python** 3.10+
+- **HuggingFace Transformers** ≥ 4.50
+- **PyTorch** ≥ 2.1
+- **Google Colab Pro** (GPU erişimi için)
+- **scikit-learn** (değerlendirme metrikleri)
+
+---
+
+## 📄 Lisans
+
+Bu proje TÜBİTAK 2209-A kapsamında geliştirilmektedir.
+Açık lisans altında yayınlanacaktır.

@@ -1,0 +1,3 @@
+claim_text,evidence_text,true_label,pred_label,topic,source_id
+Kâğıt pipet kullanımı uygulamasının yaygınlaştırılması genel olarak doğru bir adımdır.,"Yine de kullanıcılar, kâğıt pipetlerin kısa sürede yumuşayıp işlevini kaybettiğini sıkça dile getiriyor.",attack,support,kâğıt pipet kullanımı,9
+Kâğıt pipet kullanımı konusunda daha güçlü bir uygulamaya geçilmesi faydalı olur.,"Yine de kullanıcılar, kâğıt pipetlerin kısa sürede yumuşayıp işlevini kaybettiğini sıkça dile getiriyor.",attack,support,kâğıt pipet kullanımı,60

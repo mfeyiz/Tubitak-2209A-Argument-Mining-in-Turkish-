@@ -1,0 +1,32 @@
+# Türkçe Argüman Madenciliği — Python Bağımlılıkları
+# Kurulum: pip install -r requirements.txt
+
+# Temel ML / NLP
+torch>=2.1.0
+transformers>=4.50.0
+tokenizers>=0.21.0
+accelerate>=0.27.0
+datasets>=2.18.0
+evaluate>=0.4.0
+
+# Eğitim Yardımcıları
+scikit-learn>=1.3.0
+sentence-transformers>=3.0.0
+seqeval>=1.2.2
+
+# Veri İşleme
+pandas>=2.0.0
+numpy>=1.26.0
+
+# Görselleştirme
+matplotlib>=3.7.0
+seaborn>=0.13.0
+plotly>=5.18.0
+
+# Notebook & Raporlama
+ipywidgets>=8.0.0
+tqdm>=4.66.0
+
+# Model Dışa Aktarma (ONNX — opsiyonel)
+onnx>=1.15.0
+optimum>=1.17.0
