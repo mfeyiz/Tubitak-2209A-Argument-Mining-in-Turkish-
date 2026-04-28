@@ -12,13 +12,10 @@ venv/
 env/
 
 # Model ağırlıkları (büyük dosyalar — HuggingFace Hub'dan indirilebilir)
-models/modernbert/component/pytorch_model.bin
-models/modernbert/relation/pytorch_model.bin
-models/roberta/component/pytorch_model.bin
-models/roberta/relation/pytorch_model.bin
-models/*/*/model.safetensors
-models/*/*/optimizer.pt
-models/**/checkpoint-*/
+**/models/**/*.bin
+**/models/**/*.safetensors
+**/models/**/*.pt
+**/checkpoint-*/
 
 # İşlenmiş veri (data_utils.py ile yeniden üretilir)
 data/processed/
