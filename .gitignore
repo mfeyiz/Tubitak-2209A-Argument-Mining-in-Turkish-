@@ -6,6 +6,17 @@ __pycache__/
 .Python
 *.so
 
+# Datasets and Generators
+*.json
+data/
+turkce_arguman_madenciligi_100_ornek.json
+generate_300.py
+
+# Models and Results (large files)
+models/
+results/
+v2_rst/
+
 # Virtual Environment
 .venv/
 venv/
