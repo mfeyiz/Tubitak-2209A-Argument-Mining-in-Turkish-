@@ -1,2 +1,0 @@
-claim_text,evidence_text,true_label,pred_label,topic,source_id
-Sosyal medyada yaş sınırı konusunda daha güçlü bir uygulamaya geçilmesi faydalı olur.,Savunanlara göre erken yaşta maruz kalınan içerikler çocukların dikkatini ve güvenliğini etkileyebiliyor.,support,attack,sosyal medyada yaş sınırı,7
