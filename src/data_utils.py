@@ -252,23 +252,95 @@ def save_splits(
 
 
 # ──────────────────────────────────────────────
-# 6) Ana Fonksiyon — Tek Çağrıyla Her Şeyi Hazırla
+# 6) Sentetik Veri — YALNIZCA Eğitim Setine
 # ──────────────────────────────────────────────
-def prepare_all(raw_dir: str = "data/raw", out_dir: str = "data/processed") -> Dict:
+def _norm_text(s: str) -> str:
+    import re
+    s = str(s).replace("İ", "i").replace("I", "ı").lower()
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s%]", " ", s)).strip()
+
+
+def load_synthetic(synthetic_dir: str) -> List[Dict]:
+    """
+    synthetic_dir altındaki tüm koşuların synthetic.json dosyalarını okur
+    (src/synth/pipeline.py çıktısı). Klasör yoksa boş liste döner.
+    """
+    if not synthetic_dir or not os.path.isdir(synthetic_dir):
+        return []
+    files = sorted(glob.glob(os.path.join(synthetic_dir, "**", "synthetic.json"), recursive=True))
+    records = []
+    for f in files:
+        with open(f, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        logger.info(f"Sentetik yüklendi: {f} — {len(data)} kayıt")
+        records.extend(data)
+    return records
+
+
+def inject_synthetic(
+    train_df: pd.DataFrame,
+    val_df: pd.DataFrame,
+    test_df: pd.DataFrame,
+    syn_df: pd.DataFrame,
+    text_cols: List[str],
+) -> pd.DataFrame:
+    """
+    Sentetik satırları eğitim setine ekler. Doğrulama/test setindeki herhangi bir metinle
+    (normalize edilmiş) birebir çakışan sentetik satırlar atılır → sızıntı olmaz.
+    """
+    if syn_df is None or len(syn_df) == 0:
+        return train_df
+    held_out = set()
+    for df in (val_df, test_df):
+        for c in text_cols:
+            held_out.update(_norm_text(t) for t in df[c].tolist())
+    mask = np.ones(len(syn_df), dtype=bool)
+    for c in text_cols:
+        mask &= ~syn_df[c].map(_norm_text).isin(held_out).to_numpy()
+    dropped = int((~mask).sum())
+    if dropped:
+        logger.info(f"Sızıntı önleme: val/test ile çakışan {dropped} sentetik satır atıldı")
+    syn_df = syn_df[mask].copy()
+    syn_df["is_synthetic"] = True
+    syn_df["source_id"] = syn_df["source_id"].astype(str)
+    train_df = train_df.copy()
+    train_df["is_synthetic"] = False
+    out = pd.concat([train_df, syn_df], ignore_index=True)
+    logger.info(f"Eğitim seti: {len(train_df)} gerçek + {len(syn_df)} sentetik = {len(out)}")
+    return out
+
+
+# ──────────────────────────────────────────────
+# 7) Ana Fonksiyon — Tek Çağrıyla Her Şeyi Hazırla
+# ──────────────────────────────────────────────
+def prepare_all(
+    raw_dir: str = "data/raw",
+    out_dir: str = "data/processed",
+    synthetic_dir: str = None,
+) -> Dict:
     """
     Tüm veri hazırlama adımlarını sırayla çalıştırır.
+    synthetic_dir verilirse sentetik kayıtlar YALNIZCA eğitim setine eklenir
+    (val/test daima gerçek veridir).
     Döndürür: {"component": (train, val, test), "relation": (train, val, test)}
     """
     records = load_all_json(raw_dir)
+    syn_records = load_synthetic(synthetic_dir) if synthetic_dir else []
 
     # Component (Claim / Evidence / Other)
     comp_df = build_component_dataset(records)
     comp_train, comp_val, comp_test = split_dataset(comp_df)
+    if syn_records:
+        comp_train = inject_synthetic(comp_train, comp_val, comp_test,
+                                      build_component_dataset(syn_records), ["text"])
     save_splits(comp_train, comp_val, comp_test, "component", out_dir)
 
     # Relation (Support / Attack / None)
     rel_df = build_relation_dataset(records)
     rel_train, rel_val, rel_test = split_dataset(rel_df)
+    if syn_records:
+        rel_train = inject_synthetic(rel_train, rel_val, rel_test,
+                                     build_relation_dataset(syn_records), ["claim_text", "evidence_text"])
     save_splits(rel_train, rel_val, rel_test, "relation", out_dir)
 
     return {
@@ -284,5 +356,6 @@ if __name__ == "__main__":
     import sys
     raw_dir = sys.argv[1] if len(sys.argv) > 1 else "data/raw"
     out_dir = sys.argv[2] if len(sys.argv) > 2 else "data/processed"
-    prepare_all(raw_dir, out_dir)
+    syn_dir = sys.argv[3] if len(sys.argv) > 3 else None
+    prepare_all(raw_dir, out_dir, syn_dir)
     print("\n✅ Veri hazırlama tamamlandı! 'data/processed/' klasörünü kontrol edin.")

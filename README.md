@@ -90,6 +90,21 @@ Bu kadar! Script her şeyi otomatik yapar.
 
 ---
 
+## 🧪 Sentetik Veri Üretim Hattı
+
+Eski şablon üreticilerinin yerine, önce argüman yapısını örnekleyen, sonra LLM ile doğal Türkçe yazdıran,
+kısayol kırıcı artırım yapan ve sızıntıyı önleyen bir hat eklendi (`src/synth/`). Ayrıntılar: [`docs/SENTETIK_VERI_HATTI.md`](docs/SENTETIK_VERI_HATTI.md).
+
+```bash
+python -m src.synth.pipeline --backend anthropic --n 500 --out data/synthetic/claude_v1 --verify --augment dropout,counterfactual
+python -m src.synth.pipeline --backend openai_compat --preset deepseek --n 500 --out data/synthetic/deepseek_v1 --verify
+python src/data_utils.py data/raw data/processed data/synthetic   # sentetik yalnızca eğitim setine
+```
+
+Model geliştirme yol haritası ve ontoloji/nöro-sembolik araştırma: [`docs/SOTA_YOL_HARITASI_ve_NOROSEMBOLIK_ARASTIRMA.md`](docs/SOTA_YOL_HARITASI_ve_NOROSEMBOLIK_ARASTIRMA.md).
+
+---
+
 ## 🔬 Pipeline Mimarisi
 
 ```

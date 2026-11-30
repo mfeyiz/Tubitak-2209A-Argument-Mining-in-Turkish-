@@ -130,7 +130,7 @@ Faz 4  Ablasyon, istatistik, yayın ve dağıtım (2–4 hafta)
 - **Ara-görev eğitimi:** NLI-TR (SNLI-TR / MultiNLI-TR, Budur vd. 2020) — *entailment ≈ destek, contradiction ≈ çürütme*; ilişki modeline çok etkili bir ısınma.
 - Eğitim şeması: `MT-İngilizce AM + NLI-TR` → `Türkçe gümüş` → `Türkçe altın` (kademeli ince ayar).
 
-**1d. Sentetik veriyi *doğru* üretmek**
+**1d. Sentetik veriyi *doğru* üretmek** — ✅ uygulandı: `src/synth/` ([ayrıntılar](SENTETIK_VERI_HATTI.md))
 - Şablon değil, LLM ile **çeşitli tür, uzunluk, yapı** kontrollü üretim; her paragraf için yapı şeması önce örneklenir, metin sonra yazdırılır.
 - **Karşı-olgusal (counterfactual) minimal çiftler:** Aynı kanıtta bağlacı değiştir ("Ancak" ↔ "Üstelik") ama anlamı koru/ters çevir → modelin kısayol yerine anlamı öğrenmesini zorlar.
 - **Bağlaç silme artırımı:** Eğitimde %30 olasılıkla baştaki söylem belirtecini sil (örtük ilişkileri öğrenmek için).
