@@ -1,5 +1,7 @@
 # Sentetik Veri Üretim Hattı (`src/synth/`)
 
+> **Not (2026-12-11):** Bu hat `legacy/v1_template/src/synth/` altına taşındı. Aşağıdaki komutlar `legacy/v1_template/` klasörü içinden çalıştırılır. Ana hat artık `pipeline/` (Logos v5 hattı); bkz. kök README.
+
 Eski üreticiler (`generate_300.py`, `generate_rst_2000.py`) sabit şablonlarla çalışıyordu. Her paragraf aynı yapıdaydı (1 iddia + 4 kanıt). Sonuçta 550 cümlenin yalnızca 132'si benzersizdi ve test cümlelerinin %97'si eğitimde birebir geçiyordu. Model anlamı değil, şablonları ve ilk kelimeleri ezberliyordu.
 
 Bu hat üç ilkeyle tasarlandı:

@@ -46,3 +46,8 @@ exports/
 
 # Sonuç arşivleri (isteğe bağlı)
 results/archive/
+
+# Gizli anahtarlar
+.env
+.env.*
+!.env.example
