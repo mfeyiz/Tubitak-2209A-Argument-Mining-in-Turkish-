@@ -30,3 +30,8 @@ tqdm>=4.66.0
 # Model Dışa Aktarma (ONNX — opsiyonel)
 onnx>=1.15.0
 optimum>=1.17.0
+
+# Sentetik veri hattı (src/synth) — yalnızca kullanılan arka uç gerekli
+# anthropic>=1.0.0     # --backend anthropic (Claude)
+# openai>=1.40.0       # --backend openai_compat (DeepSeek, vLLM, Ollama ...)
+pytest>=8.0.0

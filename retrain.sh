@@ -64,7 +64,13 @@ fi
 
 # ── Adım 1: Veri Hazırlama ──
 echo -e "${YELLOW}━━━ ADIM 1/4: Veri hazırlanıyor... ━━━${NC}"
-$PYTHON src/data_utils.py data/raw data/processed
+# data/synthetic/ varsa (src/synth/pipeline.py çıktısı) YALNIZCA eğitim setine eklenir
+if [ -d "data/synthetic" ]; then
+    echo -e "  Sentetik veri bulundu → yalnızca eğitim setine eklenecek"
+    $PYTHON src/data_utils.py data/raw data/processed data/synthetic
+else
+    $PYTHON src/data_utils.py data/raw data/processed
+fi
 echo -e "${GREEN}✓ Veri hazırlama tamamlandı${NC}"
 echo ""
 
